@@ -18,6 +18,23 @@ npx shiki-codegen \
 
 File `shiki.bundle.ts` will be created with the code that you can use in your project.
 
+::: warning pnpm users
+The generated file imports `@shikijs/*` packages directly. By default, pnpm only lets you import packages listed in your `package.json`, so install them explicitly:
+
+```bash
+pnpm add \
+  @shikijs/core \
+  @shikijs/langs \
+  @shikijs/themes \
+  @shikijs/engine-javascript \
+  @shikijs/types
+```
+
+- For `--engine oniguruma`, install `@shikijs/engine-oniguruma` and `shiki` instead of `@shikijs/engine-javascript`.
+- For `--precompiled`, install `@shikijs/langs-precompiled` instead of `@shikijs/langs`.
+
+:::
+
 Then you can use it in your project:
 
 ```ts
